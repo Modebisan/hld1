@@ -1,0 +1,16 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# claude-flow 运行时数据（机器相关）
+.claude-flow/
+
+# Node
+node_modules/
+
+# OS
+.DS_Store
+Thumbs.db

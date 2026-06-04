@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>本机 Claude AI 活动监视器</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-layout">
+
+    <!-- ===== Sidebar ===== -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <span class="brand-emoji">🤖</span>
+        <div>
+          <h1>本机 Claude 活动监视器</h1>
+          <p class="subtitle">实时反映 claude-flow 后台 worker 状态</p>
+        </div>
+      </div>
+
+      <div class="traffic-light-card">
+        <div class="traffic-light-display">
+          <div class="traffic-light-bulb" id="statusBulb"></div>
+          <div class="status-text">
+            <h2 id="statusTitle">连接中</h2>
+            <p class="message" id="statusMessage">正在连接...</p>
+          </div>
+        </div>
+
+        <div class="progress-section">
+          <div class="progress-label">
+            <span>活跃比例</span>
+            <span class="progress-value" id="progressValue">0%</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </div>
+
+        <div class="status-info">
+          <div class="info-item">
+            <span class="label">状态</span>
+            <span class="value" id="infoStatus">--</span>
+          </div>
+          <div class="info-item">
+            <span class="label">更新</span>
+            <span class="value" id="infoTime">--:--:--</span>
+          </div>
+          <div class="info-item">
+            <span class="label">活跃 worker</span>
+            <span class="value" id="infoProgress">0%</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="legend">
+        <span><i class="dot dot-idle"></i> idle 全部空闲</span>
+        <span><i class="dot dot-running"></i> running 1 个在跑</span>
+        <span><i class="dot dot-buffering"></i> buffering 2+ 同时跑</span>
+        <span><i class="dot dot-completed"></i> completed 刚完成</span>
+      </div>
+
+      <div class="sidebar-foot">
+        <span class="live-dot" id="liveDot"></span>
+        <span class="live-text">实时 · 每 2 秒刷新</span>
+        <span class="live-time" id="liveTime">--:--:--</span>
+      </div>
+    </aside>
+
+    <!-- ===== Main ===== -->
+    <main class="main">
+      <div class="dashboard-header">
+        <h2>🧠 Claude Agent 仪表盘</h2>
+        <div class="dash-summary">
+          <span class="chip">活跃会话 <b id="dashSessionCount">--</b></span>
+          <span class="chip">Agent 定义 <b id="dashAgentTotal">--</b></span>
+          <span class="chip">Claude 进程 <b id="dashProcCount">--</b></span>
+          <span class="chip" id="dashDaemonChip">Daemon <b id="dashDaemonStatus">--</b></span>
+        </div>
+      </div>
+
+      <h3 class="section-title">当前活跃的 Claude 会话</h3>
+      <div class="session-grid" id="sessionGrid">
+        <div class="placeholder">加载中...</div>
+      </div>
+
+      <h3 class="section-title">claude-flow 后台 Worker</h3>
+      <div class="worker-grid" id="workerGrid">
+        <div class="placeholder">加载中...</div>
+      </div>
+
+      <h3 class="section-title">Agent 目录（按类别）</h3>
+      <div class="agent-categories" id="agentCategories">
+        <div class="placeholder">加载中...</div>
+      </div>
+    </main>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
